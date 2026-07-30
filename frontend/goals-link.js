@@ -1,0 +1,1 @@
+const goalsLink=document.createElement('button');goalsLink.textContent='Metas';goalsLink.className='secondary';goalsLink.onclick=()=>location.assign('/metas');document.querySelector('.head > div').prepend(goalsLink);

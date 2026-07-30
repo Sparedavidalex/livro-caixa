@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Metas · Livro-caixa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    .goal-progress {
+      height: 10px;
+      background: var(--line-light);
+      margin: 10px 0;
+      border: 1px solid var(--line);
+    }
+    .goal-progress-fill {
+      height: 100%;
+      background: var(--green);
+    }
+  </style>
+</head>
+<body>
+  <main class="ledger">
+    <header>
+      <p class="eyebrow">CONTROLE FAMILIAR · PLANEJAMENTO</p>
+      <div class="head">
+        <h1>suas<br><em>metas.</em></h1>
+        <button class="outline" onclick="location.href='/dashboard'">← Voltar ao livro</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Comece por uma meta</h2>
+        <button id="newGoalBtn">+ nova meta</button>
+      </div>
+      <p style="margin-top:8px;">Escolha uma sugestão ou crie uma meta personalizada.</p>
+      <div class="month-tabs" style="margin-top:14px;">
+        <button class="month-tab" data-preset="Reserva de emergência" data-target="10000">Reserva de emergência</button>
+        <button class="month-tab" data-preset="Quitar dívidas" data-target="5000">Quitar dívidas</button>
+        <button class="month-tab" data-preset="Comprar um carro" data-target="30000">Comprar um carro</button>
+        <button class="month-tab" data-preset="Viagem" data-target="6000">Viagem</button>
+      </div>
+    </section>
+
+    <p id="message"></p>
+
+    <section id="goalsList"></section>
+  </main>
+
+  <dialog id="goalDialog">
+    <form id="goalForm" method="dialog">
+      <h2>Nova meta</h2>
+      <label>Nome da meta<input id="goalTitle" required></label>
+      <label>Quanto quer alcançar?<input id="goalTarget" placeholder="0,00" required></label>
+      <label>Quanto já tem reservado?<input id="goalCurrent" placeholder="0,00"></label>
+      <label>Prazo (opcional)<input id="goalDate" type="date"></label>
+      <menu>
+        <button type="button" id="cancelGoalBtn" class="outline">Cancelar</button>
+        <button id="saveGoal">Salvar meta</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="/assets/goals.js"></script>
+</body>
+</html>

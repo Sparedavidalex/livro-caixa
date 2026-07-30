@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Livro-caixa · Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="ledger">
+    <header>
+      <p class="eyebrow">CONTROLE FAMILIAR · VISÃO GERAL</p>
+      <div class="head">
+        <h1>seu livro<br><em>de caixa.</em></h1>
+        <div>
+          <button id="metasBtn" class="outline" onclick="location.href='/metas'">Metas</button>
+          <button id="aiSettingsBtn" class="outline">Configurar IA</button>
+          <button id="logoutBtn" class="outline">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Month Tabs -->
+    <div class="month-tabs-wrapper">
+      <div id="monthTabs" class="month-tabs"></div>
+    </div>
+
+    <!-- Summary Metrics -->
+    <section class="summary">
+      <div class="card">
+        <span class="eyebrow">RECEITAS</span>
+        <strong id="incomeTotal">R$ 0,00</strong>
+        <small id="incomeCount">0 itens</small>
+      </div>
+      <div class="card">
+        <span class="eyebrow">DESPESAS</span>
+        <strong id="expenseTotal">R$ 0,00</strong>
+        <small id="expenseCount">0 itens</small>
+      </div>
+      <div class="card">
+        <span class="eyebrow">COMPROMETIMENTO</span>
+        <strong id="committed">0%</strong>
+        <small>do orçamento</small>
+      </div>
+    </section>
+
+    <!-- Toolbar & Actions -->
+    <div class="toolbar">
+      <div style="display:flex; gap:8px; flex:1;">
+        <input type="text" id="searchInput" class="search-bar" placeholder="Pesquisar lançamentos...">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="pending">Pendentes</button>
+          <button class="filter-btn" data-filter="paid">Pagas</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <label class="upload">
+          Importar planilha
+          <input type="file" id="fileImportInput" accept=".xlsx,.csv">
+        </label>
+        <button id="addExpenseBtn" data-add="expense">+ despesa</button>
+        <button id="addIncomeBtn" data-add="income" class="outline">+ receita</button>
+      </div>
+    </div>
+
+    <p id="message"></p>
+
+    <!-- Optional Flow Chart & Categories Doughnut -->
+    <section id="chartSection" class="card" style="display:none; margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2>Fluxo & Categorias</h2>
+        <button id="toggleCharts" class="outline" style="font-size:0.75rem; padding:4px 8px;">Esconder gráficos</button>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+        <div style="height:200px;"><canvas id="flowChart"></canvas></div>
+        <div style="height:200px;"><canvas id="categoryChart"></canvas></div>
+      </div>
+    </section>
+    <div style="text-align:right; margin-bottom:14px;">
+      <button id="showChartsBtn" class="outline" style="font-size:0.75rem; padding:4px 8px;">📊 Alternar Visão de Gráficos</button>
+    </div>
+
+    <!-- Data Tables -->
+    <section class="tables-grid">
+      <!-- Incomes -->
+      <div class="card">
+        <h2>Receitas</h2>
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Descrição</th>
+              <th>Grupo/Seção</th>
+              <th style="text-align:right;">Valor</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="incomeRows"></tbody>
+        </table>
+      </div>
+
+      <!-- Expenses -->
+      <div class="card">
+        <h2>Despesas</h2>
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th style="width:28px;">Pago</th>
+              <th>Descrição</th>
+              <th>Grupo/Seção</th>
+              <th style="text-align:right;">Valor</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="expenseRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AI Insights Section -->
+    <section class="card" style="margin-top:24px;">
+      <div class="head">
+        <h2>Análise por IA</h2>
+        <button id="analyzeBtn">✦ Analisar mês</button>
+      </div>
+      <div id="insightsText" class="insight-box">
+        Ainda não há análise para este mês.
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Add Transaction -->
+  <dialog id="entryDialog">
+    <form id="entryForm" method="dialog">
+      <h2 id="entryTitle">Adicionar despesa</h2>
+      <label>Descrição<input id="newDescription" required></label>
+      <label>Seção / Grupo<input id="newCategory" required></label>
+      <label>Valor<input id="newAmount" placeholder="0,00" required></label>
+      <menu>
+        <button value="cancel" id="cancelEntryBtn" class="outline">Cancelar</button>
+        <button id="saveEntryBtn">Salvar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- Modal AI Settings -->
+  <dialog id="settingsDialog">
+    <form id="aiForm" method="dialog">
+      <h2>Configuração da IA</h2>
+      <label>Provedor
+        <select id="aiProviderSelect">
+          <option value="groq">Groq (Padrão / Mais rápido)</option>
+          <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+      </label>
+      <label>Modelo
+        <input id="aiModelInput" value="llama-3.1-8b-instant" required>
+      </label>
+      <label>Chave de API
+        <input id="aiApiKeyInput" type="password" placeholder="Chave da API" required>
+      </label>
+      <p id="aiStatusNote" style="font-size:0.8rem; margin:0;"></p>
+      <menu>
+        <button value="cancel" id="cancelSettingsBtn" class="outline">Cancelar</button>
+        <button id="saveAiBtn">Salvar chave</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="/assets/dashboard.js"></script>
+</body>
+</html>

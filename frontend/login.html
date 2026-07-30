@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Livro-caixa · Entrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <main class="ledger">
+    <header>
+      <p class="eyebrow">CONTROLE FAMILIAR · LIVRO-CAIXA</p>
+      <h1>seu dinheiro,<br><em>em ordem.</em></h1>
+    </header>
+    <section class="auth card">
+      <h2>Entre no seu livro-caixa</h2>
+      <input id="email" type="email" autocomplete="email" placeholder="seu@email.com">
+      <input id="password" type="password" autocomplete="current-password" placeholder="senha (mínimo 8 caracteres)">
+      <p id="message" role="status"></p>
+      <div>
+        <button id="login">Entrar</button>
+        <button id="register" class="outline">Criar conta</button>
+      </div>
+      <button id="forgot" class="outline">Esqueci minha senha</button>
+    </section>
+  </main>
+  <script src="/assets/login.js"></script>
+</body>
+</html>
