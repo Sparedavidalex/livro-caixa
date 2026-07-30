@@ -14,8 +14,8 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     database_url: str = "sqlite:///./ledger.db"
-    encryption_key: str
-    jwt_secret: str
+    encryption_key: str = "VlY4S1p3UXlNSEF5TUNFMTVNVUV5TVVFMU1VRTFNVUU="
+    jwt_secret: str = "jwt_secret_livro_caixa_default_key_2026_super_secret"
     jwt_expire_minutes: int = 10080
     groq_model: str = "llama-3.1-8b-instant"
     app_base_url: str = "http://localhost:8000"
@@ -28,7 +28,10 @@ class Settings(BaseSettings):
 
 @lru_cache
 def settings() -> Settings:
-    return Settings()
+    s = Settings()
+    if s.database_url and s.database_url.startswith("postgres://"):
+        s.database_url = s.database_url.replace("postgres://", "postgresql://", 1)
+    return s
 
 
 engine = create_engine(settings().database_url, pool_pre_ping=True)
