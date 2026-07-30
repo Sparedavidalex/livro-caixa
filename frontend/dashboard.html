@@ -19,6 +19,7 @@
         <div>
           <button id="metasBtn" class="outline" onclick="location.href='/metas'">Metas</button>
           <button id="aiSettingsBtn" class="outline">Configurar IA</button>
+          <button id="feedbackBtn" class="outline">💬 Sugestões</button>
           <button id="logoutBtn" class="outline">Sair</button>
         </div>
       </div>
@@ -153,9 +154,9 @@
       <h2>Configuração da IA</h2>
       <label>Provedor
         <select id="aiProviderSelect">
-          <option value="groq">Groq (Padrão / Mais rápido)</option>
-          <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
-          <option value="gemini">Google Gemini</option>
+          <option value="groq">Groq (Recomendado - Rápido e Grátis)</option>
+          <option value="gemini">Google Gemini (Grátis via AI Studio)</option>
+          <option value="openai">OpenAI (ChatGPT API)</option>
         </select>
       </label>
       <label>Modelo
@@ -164,10 +165,32 @@
       <label>Chave de API
         <input id="aiApiKeyInput" type="password" placeholder="Chave da API" required>
       </label>
+      
+      <!-- Helpful Guide for API Keys -->
+      <div id="aiHelpBox" style="font-size:0.8rem; background:rgba(35,77,59,0.08); padding:10px; border:1px dashed var(--line); margin:10px 0;">
+        <strong>💡 Como gerar sua chave de API:</strong>
+        <p id="aiHelpText" style="margin:4px 0 0;"></p>
+      </div>
+
       <p id="aiStatusNote" style="font-size:0.8rem; margin:0;"></p>
       <menu>
         <button value="cancel" id="cancelSettingsBtn" class="outline">Cancelar</button>
         <button id="saveAiBtn">Salvar chave</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- Modal Feedback / Sugestões -->
+  <dialog id="feedbackDialog">
+    <form id="feedbackForm" method="dialog">
+      <h2>💬 Dúvidas e Sugestões</h2>
+      <p style="font-size:0.85rem; margin:0 0 10px;">Envie sua dúvida, comentário ou sugestão de melhoria para a equipe do Ayo Finanças:</p>
+      <label>Sua mensagem
+        <textarea id="feedbackText" rows="4" style="width:100%; font-family:inherit; padding:8px;" required placeholder="Escreva sua mensagem aqui..."></textarea>
+      </label>
+      <menu>
+        <button value="cancel" id="cancelFeedbackBtn" class="outline">Cancelar</button>
+        <button id="sendFeedbackBtn">Enviar Mensagem</button>
       </menu>
     </form>
   </dialog>

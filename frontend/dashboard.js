@@ -176,7 +176,23 @@ function setupEventListeners() {
   };
 
   // AI Modal
-  $('#aiSettingsBtn').onclick = () => $('#settingsDialog').showModal();
+  const updateAiHelpText = (provider) => {
+    const helpEl = $('#aiHelpText');
+    if (!helpEl) return;
+    if (provider === 'groq') {
+      helpEl.innerHTML = 'Obtenha sua chave grátis e sem cartão em: <a href="https://console.groq.com/keys" target="_blank" style="color:var(--rust); font-weight:bold;">console.groq.com/keys</a>';
+    } else if (provider === 'gemini') {
+      helpEl.innerHTML = 'Obtenha sua chave grátis no Google AI Studio: <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--rust); font-weight:bold;">aistudio.google.com</a>';
+    } else if (provider === 'openai') {
+      helpEl.innerHTML = 'Obtenha sua chave no painel da OpenAI: <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--rust); font-weight:bold;">platform.openai.com/api-keys</a>';
+    }
+  };
+
+  $('#aiSettingsBtn').onclick = () => {
+    updateAiHelpText($('#aiProviderSelect').value);
+    $('#settingsDialog').showModal();
+  };
+
   $('#cancelSettingsBtn').onclick = (e) => {
     e.preventDefault();
     $('#settingsDialog').close();
@@ -188,6 +204,7 @@ function setupEventListeners() {
     if (provider === 'groq') modelInput.value = 'llama-3.1-8b-instant';
     else if (provider === 'openai') modelInput.value = 'gpt-4o-mini';
     else if (provider === 'gemini') modelInput.value = 'gemini-1.5-flash';
+    updateAiHelpText(provider);
   };
 
   $('#aiForm').onsubmit = async (e) => {
@@ -208,6 +225,35 @@ function setupEventListeners() {
       alert(err.message);
     }
   };
+
+  // Feedback Modal
+  if ($('#feedbackBtn')) {
+    $('#feedbackBtn').onclick = () => $('#feedbackDialog').showModal();
+  }
+  if ($('#cancelFeedbackBtn')) {
+    $('#cancelFeedbackBtn').onclick = (e) => {
+      e.preventDefault();
+      $('#feedbackDialog').close();
+    };
+  }
+  if ($('#feedbackForm')) {
+    $('#feedbackForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const msg = $('#feedbackText').value.trim();
+      if (!msg) return;
+      try {
+        const res = await apiCall('/feedback', {
+          method: 'POST',
+          body: JSON.stringify({ message: msg })
+        });
+        $('#feedbackDialog').close();
+        $('#feedbackText').value = '';
+        showNotice(res.message || 'Obrigado pelo feedback!');
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+  }
 
   // Toggle Charts
   if ($('#showChartsBtn')) {

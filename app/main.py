@@ -60,6 +60,9 @@ def test_ai_config(config: AiConfig):
 class ForgotPassword(BaseModel):
     email: EmailStr
 
+class FeedbackCreate(BaseModel):
+    message: str = Field(min_length=3, max_length=1000)
+
 class ResetPassword(BaseModel):
     email: EmailStr
     token: str = Field(min_length=20)
@@ -319,6 +322,13 @@ def insights(period_id: int | None = None, db: Session = Depends(get_db), user: 
         query = query.where(Insight.period_id == period_id)
     rows = db.scalars(query.order_by(Insight.created_at.desc()).limit(10)).all()
     return [{"id": x.id, "content": x.content, "status": x.status, "created_at": x.created_at} for x in rows]
+
+@app.post("/api/feedback")
+def submit_feedback(body: FeedbackCreate, user: User = Depends(current_user)):
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.info("Feedback recebido de %s (User ID %s): %s", user.email, user.id, body.message)
+    return {"message": "Sua sugestão foi enviada com sucesso! Obrigado pelo feedback."}
 
 @app.get("/")
 def index(): return FileResponse(frontend / "login.html")
