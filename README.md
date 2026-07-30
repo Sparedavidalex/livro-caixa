@@ -1,6 +1,6 @@
-# Livro-caixa
+# Ayo Finanças
 
-Controle de gastos familiar, com importação de planilhas Excel/CSV, dados isolados por conta, análise inteligente com IA (Groq, OpenAI, Google Gemini) e interface inspirada no clássico livro de caixa físico.
+Controle de gastos familiar com a essência e sabedoria da cultura negra. Inclui importação de planilhas Excel/CSV, dados isolados por conta, análise inteligente com IA (Groq, OpenAI, Google Gemini) e interface inspirada no clássico livro de caixa em papel.
 
 ---
 

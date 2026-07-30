@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#183a2d"/>
+      <stop offset="100%" stop-color="#234d3b"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b75c3f"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <circle cx="50" cy="50" r="46" fill="url(#bgGrad)" stroke="#9ba68e" stroke-width="3"/>
+  <!-- Stylized Growth Bars / Sunburst representing Ayo Joy & Wealth -->
+  <rect x="26" y="52" width="10" height="22" rx="3" fill="#9ba68e"/>
+  <rect x="42" y="38" width="10" height="36" rx="3" fill="#10b981"/>
+  <rect x="58" y="26" width="10" height="48" rx="3" fill="url(#goldGrad)"/>
+  <!-- Decorative Crown Sparkle -->
+  <polygon points="63,16 66,22 72,22 67,26 69,32 63,28 57,32 59,26 54,22 60,22" fill="#f59e0b"/>
+</svg>

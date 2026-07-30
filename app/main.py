@@ -17,7 +17,7 @@ from app.core import create_token, current_user, encrypt, get_db, hash_password,
 from app.models import Goal, GoalInsight, ImportJob, Insight, Period, Transaction, User
 from app.services import create_goal_insight, create_insight, get_or_create_category, parse_date_value, read_annual_spreadsheet, read_spreadsheet
 
-app = FastAPI(title="Livro-caixa", version="1.0.0")
+app = FastAPI(title="Ayo Finanças", version="1.0.0")
 frontend = Path(__file__).parent.parent / "frontend"
 app.mount("/assets", StaticFiles(directory=frontend), name="assets")
 
