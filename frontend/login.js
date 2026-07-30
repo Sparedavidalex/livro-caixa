@@ -44,23 +44,29 @@ async function handleAuth(action) {
   }
 }
 
-$('#loginBtn').onclick = () => handleAuth('login');
-$('#registerBtn').onclick = () => handleAuth('register');
+const loginBtn = $('#login') || $('#loginBtn');
+const registerBtn = $('#register') || $('#registerBtn');
+const forgotBtn = $('#forgot') || $('#forgotBtn');
 
-$('#forgotBtn').onclick = async () => {
-  const email = $('#email').value.trim();
-  if (!email) {
-    messageEl.style.color = 'var(--warning)';
-    messageEl.textContent = 'Digite seu e-mail acima e clique em "Esqueci minha senha" novamente.';
-    return;
-  }
+if (loginBtn) loginBtn.onclick = () => handleAuth('login');
+if (registerBtn) registerBtn.onclick = () => handleAuth('register');
 
-  try {
-    const res = await postAuth('forgot-password', { email });
-    messageEl.style.color = 'var(--success)';
-    messageEl.textContent = res.message;
-  } catch (err) {
-    messageEl.style.color = 'var(--danger)';
-    messageEl.textContent = err.message;
-  }
-};
+if (forgotBtn) {
+  forgotBtn.onclick = async () => {
+    const email = $('#email').value.trim();
+    if (!email) {
+      messageEl.style.color = 'var(--warning)';
+      messageEl.textContent = 'Digite seu e-mail acima e clique em "Esqueci minha senha" novamente.';
+      return;
+    }
+
+    try {
+      const res = await postAuth('forgot-password', { email });
+      messageEl.style.color = 'var(--success)';
+      messageEl.textContent = res.message;
+    } catch (err) {
+      messageEl.style.color = 'var(--danger)';
+      messageEl.textContent = err.message;
+    }
+  };
+}
