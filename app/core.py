@@ -29,8 +29,11 @@ class Settings(BaseSettings):
 @lru_cache
 def settings() -> Settings:
     s = Settings()
-    if s.database_url and s.database_url.startswith("postgres://"):
-        s.database_url = s.database_url.replace("postgres://", "postgresql://", 1)
+    if s.database_url:
+        if s.database_url.startswith("postgres://"):
+            s.database_url = s.database_url.replace("postgres://", "postgresql+psycopg://", 1)
+        elif s.database_url.startswith("postgresql://") and "+psycopg" not in s.database_url and "+psycopg2" not in s.database_url:
+            s.database_url = s.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
     return s
 
 
